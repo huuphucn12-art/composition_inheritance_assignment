@@ -1,0 +1,28 @@
+[project]
+name = "composition-inheritance"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Phuc Nguyen", email = "huuphuc.n12@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "deltalake>=1.7.0",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "pytest>=9.2.0",
+    "requests>=2.34.2",
+]
+
+[project.scripts]
+run_extract = "ingest.extract_data.py:main"
+run_transform = "quality.transform_data.py:main"
+run_load = "write.load_data:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/extract", "src/transform", "src/load"]
