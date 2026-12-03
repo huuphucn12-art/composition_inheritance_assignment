@@ -1,0 +1,21 @@
+query getProblems($categorySlug: String, $limit: Int, $skip: Int, $filters: QuestionListFilterInput) {
+    problemsetQuestionList: questionList(
+        categorySlug: $categorySlug
+        limit: $limit
+        skip: $skip
+        filters: $filters
+    ) 
+    {
+        questions: data {
+            questionFrontendId
+            questionId
+            title
+            titleSlug
+            difficulty
+            categoryTitle
+            topicTags {
+                name
+            }
+        }
+    }
+}
