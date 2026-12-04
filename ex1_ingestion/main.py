@@ -27,9 +27,9 @@ def main() -> None:
     bronze_path = Path("bronze")
 
     destination_path = {
-        "json_path" : [source_path/"question.json", bronze_path/"json"/"data.parquet"],
-        "db_path" : [source_path/"question.db", bronze_path/"database"/"data.parquet"],
-        "graphql_path" : [source_path/"question.gql", bronze_path/"graphql"/"data.parquet"],
+        "json_path" : [source_path/"question.json", bronze_path/"json_data.parquet"],
+        "db_path" : [source_path/"question.db", bronze_path/"db_data.parquet"],
+        "graphql_path" : [source_path/"question.gql", bronze_path/"graphql_data.parquet"],
     }
 
     graphql_url = "https://leetcode.com/graphql"
