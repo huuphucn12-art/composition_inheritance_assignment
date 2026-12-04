@@ -27,9 +27,9 @@ def main() -> None:
     bronze_path = Path("bronze")
 
     destination_path = {
-        "json_path" : [source_path/"question.json", bronze_path/"json"],
-        "db_path" : [source_path/"question.db", bronze_path/"database"],
-        "graphql_path" : [source_path/"question.gql", bronze_path/"graphql"],
+        "json_path" : [source_path/"question.json", bronze_path/"json"/"data.parquet"],
+        "db_path" : [source_path/"question.db", bronze_path/"database"/"data.parquet"],
+        "graphql_path" : [source_path/"question.gql", bronze_path/"graphql"/"data.parquet"],
     }
 
     graphql_url = "https://leetcode.com/graphql"
@@ -47,9 +47,41 @@ def main() -> None:
     ]
     for name, connector in inh_connectors:
         records = connector.extract()
-        print(f"[{name}] Lấy {len(records)} bản ghi")
-        print(f"Mẫu: {records[0]}\n")
+        print(f"[{name}] Get {len(records)} records")
+        print(f"Sample: {records[0]}\n")
 
+
+    logger.info("Extract data from source using Composition\n")
+    print("1. GraphQL Pipeline (NoAuth + ExponentialBackoffRetry)")
+    graphql_pipeline = DataIngestionConnector(
+        reader=GraphQLReader(graphql_url, graphql_query, simulate_retry=2),
+        auth=NoAuth(),
+        retry=BasicBackoffRetry(max_retries=3),
+    )
+
+    gql_data = graphql_pipeline.ingest()
+    print(f"   Successfully get: {gql_data[0]}\n")
+    graphql_pipeline.load(gql_data,destination_path["graphql_path"][1])
+
+    print("2. Json Pipeline (NoAuth + NoRetry)")
+    json_pipeline = DataIngestionConnector(
+        reader= JsonFileReader(destination_path["json_path"][0]),
+        auth = NoAuth(),
+        retry = NoRetry()
+    )
+    json_data = json_pipeline.ingest()
+    print(f"   Successfully get: {json_data[0]}\n")
+    json_pipeline.load(json_data,destination_path["json_path"][1])
+
+    print("3. Database Pipeline (Auth + NoRetry)")
+    db_pipeline = DataIngestionConnector(
+        reader = DbReader(destination_path["db_path"][0],db_query),
+        auth = BasicDbAuth(db_user,db_password),
+        retry = NoRetry()
+    )
+    db_data = db_pipeline.ingest()
+    print(f"   Successfully get: {db_data[0]}\n")
+    db_pipeline.load(db_data,destination_path["db_path"][1])
 
 if __name__ == "__main__":
     main()
