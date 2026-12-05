@@ -7,15 +7,11 @@ query getProblems($categorySlug: String, $limit: Int, $skip: Int, $filters: Ques
     ) 
     {
         questions: data {
-            questionFrontendId
             questionId
             title
-            titleSlug
             difficulty
             categoryTitle
-            topicTags {
-                name
-            }
+            acRate
         }
     }
 }
