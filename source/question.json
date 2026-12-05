@@ -4,79 +4,69 @@
         "title": "Two Sum",
         "difficulty": "Easy",
         "categoryTitle": "Algorithms",
-        "acRate": 58.18360185887054,
-        "isPaidOnly": false
+        "acRate": 58.192313212894575
     },
     {
         "questionId": "2",
         "title": "Add Two Numbers",
         "difficulty": "Medium",
         "categoryTitle": "Algorithms",
-        "acRate": 49.741880262570575,
-        "isPaidOnly": false
+        "acRate": 49.75314135760677
     },
     {
         "questionId": "3",
         "title": "Longest Substring Without Repeating Characters",
         "difficulty": "Medium",
         "categoryTitle": "Algorithms",
-        "acRate": 40.18826965420224,
-        "isPaidOnly": false
+        "acRate": 40.19934068475973
     },
     {
         "questionId": "4",
         "title": "Median of Two Sorted Arrays",
         "difficulty": "Hard",
         "categoryTitle": "Algorithms",
-        "acRate": 48.02696799456703,
-        "isPaidOnly": false
+        "acRate": 48.022072061040326
     },
     {
         "questionId": "5",
         "title": "Longest Palindromic Substring",
         "difficulty": "Medium",
         "categoryTitle": "Algorithms",
-        "acRate": 39.04065856943166,
-        "isPaidOnly": false
+        "acRate": 39.050966373069926
     },
     {
         "questionId": "6",
         "title": "Zigzag Conversion",
         "difficulty": "Medium",
         "categoryTitle": "Algorithms",
-        "acRate": 55.60553708607353,
-        "isPaidOnly": false
+        "acRate": 55.61980004053687
     },
     {
         "questionId": "7",
         "title": "Reverse Integer",
         "difficulty": "Medium",
         "categoryTitle": "Algorithms",
-        "acRate": 32.81549912788797,
-        "isPaidOnly": false
+        "acRate": 32.815888232285225
     },
     {
         "questionId": "8",
         "title": "String to Integer (atoi)",
         "difficulty": "Medium",
         "categoryTitle": "Algorithms",
-        "acRate": 22.071930597112743,
-        "isPaidOnly": false
+        "acRate": 22.08209462568832
     },
     {
         "questionId": "9",
         "title": "Palindrome Number",
         "difficulty": "Easy",
         "categoryTitle": "Algorithms",
-        "acRate": 61.09905021079929,
-        "isPaidOnly": false
+        "acRate": 61.10569741057338
     },
     {
         "questionId": "10",
         "title": "Regular Expression Matching",
         "difficulty": "Hard",
         "categoryTitle": "Algorithms",
-        "acRate": 32.20821061704589,
-        "isPaidOnly": false
+        "acRate": 32.22804744658765
     }
 ]

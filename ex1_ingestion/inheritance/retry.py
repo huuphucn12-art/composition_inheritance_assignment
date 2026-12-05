@@ -27,10 +27,8 @@ class BasicRetryNoAuthGraphQLConnector(NoAuthGraphQLConnector):
 
             except Exception:
                 if attempt == max_retries:
-                    print(
-                        f"Rate limit while fetching question information; retries exhausted",
-                    )
-                    return []
+                    raise TimeoutError(f"Rate limit while fetching question information; retries exhausted")
+                
                 print(
                     f"HTTP 429 while fetching question information, retry attempt={attempt + 1}/{max_retries}",
                 )

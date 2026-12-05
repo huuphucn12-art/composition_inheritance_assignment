@@ -22,7 +22,6 @@ query = """
                 difficulty
                 categoryTitle
                 acRate
-                isPaidOnly
             }
         }
     }

@@ -18,13 +18,11 @@ class BasicBackoffRetry(RetryStrategy):
         self.basic_delay = 0.4
 
     def execute(self, operation):
-        delay = self.basic_delay
         for attempt in range(1, self.max_retries + 1):
             try:
                 return operation()
             except Exception as e:
                 print(f"Error while fetching question data: Retry: {attempt}/{self.max_retries}")
                 if attempt == self.max_retries:
-                    raise
-                time.sleep(delay)
-                delay *= 2
+                    raise TimeoutError(f"Rate limit while fetching question information; retries exhausted")
+                time.sleep(self.basic_delay)
