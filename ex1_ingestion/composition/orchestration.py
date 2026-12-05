@@ -17,5 +17,5 @@ class DataIngestionConnector:
         if not data:
             return False
         df = pd.DataFrame(data)
-        df.to_parquet(path,index=False)
+        df.to_csv(path,index=False)
         return True
