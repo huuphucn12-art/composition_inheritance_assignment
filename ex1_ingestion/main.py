@@ -5,6 +5,8 @@ from .inheritance import *
 from .composition import *
 
 def main() -> None:
+    print("MSSV: 25120125 | Tên: Nguyễn Hữu Phúc\n")
+
     logger = get_logger("ingestion")
     source_path = Path("source")
     stage_path = Path("stage")
@@ -33,14 +35,13 @@ def main() -> None:
         try:
             records = connector.extract()
             print(f"[{name}] Get {len(records)} records")
-            print(f"Sample: {records[0]}\n")
         except Exception as e:
             print(f"  !!!Error while extract {name} data from source, type: {type(e).__name__} :{e}")
 
 
     logger.info("Extract data from source using Composition\n")
     try:
-        print("1. GraphQL Pipeline (NoAuth + ExponentialBackoffRetry)")
+        print("1. GraphQL Pipeline (NoAuth + BasicBackoffRetry)")
         graphql_pipeline = DataIngestionConnector(
             reader=GraphQLReader(graphql_url, graphql_query, simulate_retry=2),
             auth=NoAuth(),
@@ -48,7 +49,7 @@ def main() -> None:
         )
 
         gql_data = graphql_pipeline.ingest()
-        print(f"   Successfully get: {gql_data[0]}\n")
+        print(f"   Successfully get: {len(gql_data)} data\n")
         graphql_pipeline.load(gql_data,destination_path["graphql_path"][1])
     except Exception as e:
         print(f"  !!!Error while extract graphql data from source, type: {type(e).__name__} :{e}")
@@ -61,7 +62,7 @@ def main() -> None:
             retry = NoRetry()
         )
         json_data = json_pipeline.ingest()
-        print(f"   Successfully get: {json_data[0]}\n")
+        print(f"   Successfully get: {len(json_data)} data\n")
         json_pipeline.load(json_data,destination_path["json_path"][1])
     except Exception as e:
         print(f"  !!!Error while extract Json data from source, type: {type(e).__name__} :{e}")
@@ -74,7 +75,7 @@ def main() -> None:
             retry = NoRetry()
         )
         db_data = db_pipeline.ingest()
-        print(f"   Successfully get: {db_data[0]}\n")
+        print(f"   Successfully get: {len(db_data)} data\n")
         db_pipeline.load(db_data,destination_path["db_path"][1])
     except Exception as e:
         print(f"  !!!Error while extract database data from source, type: {type(e).__name__} :{e}")

@@ -13,6 +13,8 @@ def delete_delta_files(path: Path):  # hàm phụ giúp xóa các file cũ
             shutil.rmtree(item)
 
 def main():
+    print("MSSV: 25120125 | Tên: Nguyễn Hữu Phúc\n")
+
     logger = get_logger("load_data")
 
     stage_dir = Path("stage")
