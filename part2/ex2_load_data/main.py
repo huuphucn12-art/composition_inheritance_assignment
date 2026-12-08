@@ -3,7 +3,7 @@ import pandas as pd
 from .inheritance import *
 from .composition import *
 from pathlib import Path
-from utility.logs import get_logger
+from part2.utility.logs import get_logger
 
 def delete_delta_files(path: Path):  # hàm phụ giúp xóa các file cũ
     for item in path.iterdir():
@@ -13,12 +13,17 @@ def delete_delta_files(path: Path):  # hàm phụ giúp xóa các file cũ
             shutil.rmtree(item)
 
 def main():
+    print("MSSV: 25120125 | Tên: Nguyễn Hữu Phúc\n")
+
     logger = get_logger("load_data")
 
-    stage_dir = Path("stage")
-    target_path = Path("target")
+    part2_path = Path(__file__).resolve().parents[1]
+    stage_dir = part2_path / "stage"
+    target_path = part2_path / "target"
     delta_path = target_path / "delta"
     parquet_path = target_path / "parquet"
+    delta_path.mkdir(parents=True, exist_ok=True)
+    parquet_path.mkdir(parents=True, exist_ok=True)
 
     db_df = pd.read_csv(str(stage_dir / "db_data.csv"))
     graphql_df = pd.read_csv(str(stage_dir / "graphql_data.csv"))
