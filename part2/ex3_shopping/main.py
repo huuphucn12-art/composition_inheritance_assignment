@@ -1,6 +1,6 @@
 from .composition import *
 from .inheritance import *
-from utility.logs import get_logger
+from part2.utility.logs import get_logger
 
 def main() -> None:
     print("MSSV: 25120125 | Tên: Nguyễn Hữu Phúc\n")

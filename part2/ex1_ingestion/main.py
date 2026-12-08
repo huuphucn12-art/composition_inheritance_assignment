@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from utility.logs import get_logger
+from part2.utility.logs import get_logger
 from .inheritance import *
 from .composition import *
 
@@ -8,8 +8,9 @@ def main() -> None:
     print("MSSV: 25120125 | Tên: Nguyễn Hữu Phúc\n")
 
     logger = get_logger("ingestion")
-    source_path = Path("source")
-    stage_path = Path("stage")
+    part2_path = Path(__file__).resolve().parents[1]
+    source_path = part2_path / "source"
+    stage_path = part2_path / "stage"
 
     destination_path = {
         "json_path" : [source_path/"question.json", stage_path/"json_data.csv"],
